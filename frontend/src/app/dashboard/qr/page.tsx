@@ -1,11 +1,13 @@
 'use client';
 
-import { useRef, useCallback, useState, useEffect } from 'react';
+import { useRef, useCallback, useState, useEffect, useSyncExternalStore } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { useBusiness } from '@/hooks/useBusiness';
 import Button from '@/components/ui/Button';
 
-const SITE_URL = 'http://localhost:3000';
+const subscribeToSiteOrigin = () => () => undefined;
+const getSiteOrigin = () => window.location.origin;
+const getServerSiteOrigin = () => 'http://localhost:3000';
 
 const icons = {
   download: (
@@ -137,13 +139,18 @@ export default function QRPage() {
   const { business, fetchMyBusiness } = useBusiness();
   const qrRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
+  const siteOrigin = useSyncExternalStore(
+    subscribeToSiteOrigin,
+    getSiteOrigin,
+    getServerSiteOrigin
+  );
 
   useEffect(() => {
     fetchMyBusiness();
   }, [fetchMyBusiness]);
 
   const username = business?.username || 'sahi';
-  const profileUrl = `${SITE_URL}/${username}`;
+  const profileUrl = `${siteOrigin}/${username}`;
   const monogram = username.charAt(0).toUpperCase();
   const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#18181b"/><text x="48" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="700" fill="#fafafa">${monogram}</text></svg>`;
   const logoSrc = `data:image/svg+xml,${encodeURIComponent(logoSvg)}`;

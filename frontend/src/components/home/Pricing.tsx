@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
+import { display } from '@/lib/fonts';
 
 const plans = [
   {
@@ -21,7 +22,7 @@ const plans = [
   {
     name: 'Pro',
     price: '₹199',
-    period: 'per month',
+    period: 'a month',
     description: 'For businesses that want to stand out.',
     features: [
       'Everything in Free',
@@ -39,59 +40,52 @@ const plans = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-24 px-4">
-      <div className="mx-auto max-w-6xl">
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-indigo-400">
-            Pricing
-          </p>
-          <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Simple, honest pricing
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-gray-400">
+    <section id="pricing" className="border-t-2 border-[#1C1A17] px-4 py-20 sm:px-7 sm:py-28 lg:py-32">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#E5432D]">Pricing · No funny business</p>
+            <h2 className={`${display.className} mt-3 text-[clamp(2.5rem,5vw,5.5rem)] leading-[0.98] tracking-[-0.045em]`}>
+              Simple, honest <span className="text-[#2A4BD7]">pricing.</span>
+            </h2>
+          </div>
+          <p className="max-w-xs text-base leading-relaxed text-[#49443C]">
             Start free. Upgrade only when you need more.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
+        <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:mt-14 md:grid-cols-2">
           {plans.map((plan) => (
-            <div
+            <article
               key={plan.name}
-              className={[
-                'relative flex flex-col rounded-2xl p-8',
-                plan.highlight
-                  ? 'border border-indigo-500/50 bg-indigo-600/10 shadow-xl shadow-indigo-600/10'
-                  : 'border border-white/8 bg-white/3',
-              ].join(' ')}
+              className={`relative flex flex-col border-2 border-[#1C1A17] p-6 shadow-[6px_6px_0_#1C1A17] transition-all duration-200 hover:-rotate-1 hover:shadow-[10px_10px_0_#1C1A17] sm:p-8 ${
+                plan.highlight ? 'bg-[#E5432D] text-[#FAF5E9]' : 'bg-[#FAF5E9] text-[#1C1A17]'
+              }`}
             >
               {plan.highlight && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-indigo-600 px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+                <span className="absolute -right-2 -top-3 rotate-3 border-2 border-[#1C1A17] bg-[#F2B632] px-3 py-1 font-mono text-[0.62rem] font-medium uppercase tracking-wider text-[#1C1A17] shadow-[3px_3px_0_#1C1A17]">
                   Most popular
                 </span>
               )}
 
-              <div>
-                <p className="text-sm font-semibold text-gray-400">{plan.name}</p>
-                <div className="mt-2 flex items-end gap-1">
-                  <span className="text-5xl font-extrabold text-white">{plan.price}</span>
-                  <span className="mb-1.5 text-sm text-gray-500">/{plan.period}</span>
-                </div>
-                <p className="mt-2 text-sm text-gray-400">{plan.description}</p>
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-xs uppercase tracking-[0.18em]">{plan.name}</p>
+                <span className="font-mono text-xs">{plan.highlight ? '02 / 02' : '01 / 02'}</span>
               </div>
 
-              <ul className="mt-7 flex-1 space-y-3">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-gray-300">
-                    <svg
-                      className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2.5}
-                    >
+              <div className="mt-5 flex items-baseline gap-2">
+                <span className="font-mono text-4xl leading-none tracking-[-0.06em] sm:text-5xl">{plan.price}</span>
+                <span className="font-mono text-xs uppercase">/{plan.period}</span>
+              </div>
+              <p className="mt-3 text-base">{plan.description}</p>
+
+              <ul className={`mt-7 flex-1 space-y-3 border-t-2 pt-6 ${plan.highlight ? 'border-[#FAF5E9]/50' : 'border-[#1C1A17]/20'}`}>
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 text-base">
+                    <svg className="mt-0.5 h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
-                    {f}
+                    {feature}
                   </li>
                 ))}
               </ul>
@@ -99,15 +93,20 @@ export default function Pricing() {
               <div className="mt-8">
                 <Link href={plan.href}>
                   <Button
-                    variant={plan.highlight ? 'primary' : 'secondary'}
+                    variant={plan.highlight ? 'secondary' : 'primary'}
                     fullWidth
                     size="lg"
+                    className={`!rounded-none !border-2 !border-[#1C1A17] !shadow-[4px_4px_0_#1C1A17] hover:!translate-x-1 hover:!translate-y-1 hover:!shadow-[2px_2px_0_#1C1A17] ${
+                      plan.highlight
+                        ? '!bg-[#F2B632] !text-[#1C1A17] hover:!bg-[#E5A921]'
+                        : '!bg-[#1C1A17] !text-[#FAF5E9] hover:!bg-[#2A4BD7]'
+                    }`}
                   >
                     {plan.cta}
                   </Button>
                 </Link>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
