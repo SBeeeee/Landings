@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../hooks/useAuth';
+import api from '../../utils/api';
 
 export default function LoginForm() {
   const { login, loading, error, clearError, user, initialized, restoreSession } = useAuth();
@@ -20,6 +21,24 @@ export default function LoginForm() {
     username: '',
     password: '',
   });
+  const [googleEnabled, setGoogleEnabled] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    api.get<{ google: boolean }>('/users/auth/providers')
+      .then(({ data }) => {
+        if (active) setGoogleEnabled(data.google);
+      })
+      .catch((providerError: Error) => {
+        console.error('Unable to load authentication provider status.', providerError);
+        if (active) setGoogleEnabled(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +47,7 @@ export default function LoginForm() {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = "http://localhost:5000/api/users/google";
+    window.location.assign(api.getUri({ url: '/users/google' }));
   };
 
   return (
@@ -83,7 +102,7 @@ export default function LoginForm() {
           </div>
         </form>
 
-        <div className="mt-6">
+        {googleEnabled && <div className="mt-6">
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-gray-300"></div>
@@ -119,7 +138,7 @@ export default function LoginForm() {
               Google
             </button>
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   );
