@@ -5,8 +5,7 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "src/app.ts",
-      "installCommand": "npm ci"
+      "entrypoint": "src/app.ts"
     },
     "frontend": {
       "root": "frontend",
